@@ -1,0 +1,66 @@
+/* =========================================================
+   LEGACY OF LEGEND · lobby.css
+   PART 3A · dagdag na style ng lobby (kasama ng arena.css)
+   Automatic na nilo-load ito ng lobby.js. Hindi na kailangang i-link sa HTML.
+   ========================================================= */
+
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* top bar */
+.lb-top h2{margin:0;white-space:nowrap}
+.lb-right{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.lb-right .cur{margin-left:0}
+.cur.stone{color:var(--cyan);border-color:rgba(90,220,255,.5)}
+.lb-coin,.lb-gem{display:inline-block;flex:none}
+.lb-coin{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#d9962c 70%);box-shadow:0 0 8px rgba(255,214,110,.6)}
+.lb-gem{width:12px;height:12px;border-radius:3px;transform:rotate(45deg);background:linear-gradient(135deg,#d7f8ff,#3f7bff);box-shadow:0 0 8px rgba(90,220,255,.7)}
+.lb-ic{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(190,225,255,.5);background:rgba(10,18,50,.75);color:#fff;font-size:18px;font-weight:900;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.lb-ic:hover{border-color:var(--gold);box-shadow:0 0 14px rgba(255,214,110,.4)}
+.lb-ic .ic{width:20px;height:20px;stroke:#fff}
+
+/* side menu and focus */
+.lb-side button{cursor:pointer}
+.lb-side button.on .ic{border-color:var(--gold);stroke:var(--gold);box-shadow:0 0 16px rgba(255,214,110,.5)}
+.lb-hero:focus-visible,.lb-ic:focus-visible,.lb-side button:focus-visible,.lb-power:focus-visible,.lb-start:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+/* heroes on stage */
+.lb-art{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:flex-end}
+.lb-art img{height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.6))}
+.plate .stars{color:var(--gold);font-size:11px;letter-spacing:2px}
+
+/* quest, team power, start button */
+.lb-quest p{margin:0;font-family:var(--display);font-style:italic;font-weight:800;font-size:16px;color:#fff}
+button.lb-power{cursor:pointer;color:inherit;font:inherit;text-align:left}
+.lb-start{display:flex;align-items:center;gap:10px;cursor:pointer}
+.lb-start .ic{width:24px;height:24px;stroke:#241650;stroke-width:2.2}
+
+/* panels */
+.lb-info.wide{width:min(640px,94vw);max-height:84vh;display:flex;flex-direction:column;padding:18px}
+.lb-info-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.lb-info-head h3{margin:0}
+.lb-info-body{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto;padding-right:4px}
+.lb-info-body p{margin:0;font-size:14px;line-height:1.5}
+.lb-note{font-size:13px;line-height:1.5;color:var(--muted)}
+.lb-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(8,12,38,.72);border:1px solid var(--edge)}
+.lb-row > .btn{flex:none;white-space:nowrap}
+.lb-row .btn small{display:block;font-size:11px;font-weight:600;opacity:.85}
+.lb-face{width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;border:2px solid var(--c,var(--edge));background:#15224e}
+.lb-face img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.lb-row-main{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.lb-row-main b{font-size:15px}
+.lb-row-main small{font-size:12px;line-height:1.4;color:var(--muted)}
+.lb-pow{flex:none;font-size:16px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.lb-tag{flex:none;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid}
+.lb-tag.win{color:var(--green);border-color:rgba(95,240,160,.5);background:rgba(95,240,160,.1)}
+.lb-tag.lose{color:var(--red);border-color:rgba(255,107,127,.5);background:rgba(255,107,127,.1)}
+.lb-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lb-stats div{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:12px;background:rgba(8,12,38,.72);border:1px solid var(--edge)}
+.lb-stats span{font-size:12px;color:var(--muted)}
+.lb-stats b{font-size:20px;color:var(--gold);font-variant-numeric:tabular-nums}
+
+@media (max-width:760px){
+  .lb-info.wide{padding:14px}
+  .lb-row{gap:8px;padding:8px}
+  .lb-face{width:42px;height:42px}
+  .lb-stats{grid-template-columns:1fr}
+}

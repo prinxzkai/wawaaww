@@ -1,0 +1,38 @@
+/* =========================================================
+   auth.css · login (Sign In, Create Account, Forgot password)
+   at dashboard (notifications, settings, banner dots)
+   Idugtong pagkatapos ng style.css. Ginagamit ng index.html at dashboard.html.
+   ========================================================= */
+
+/* ---------- login: tabs ---------- */
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 14px;padding:4px;border-radius:14px;background:rgba(0,0,0,.45);border:1px solid rgba(255,214,110,.3)}
+.auth-tab{height:40px;border:0;border-radius:10px;background:none;color:var(--muted);font-weight:800;letter-spacing:.03em;transition:background .2s,color .2s;cursor:pointer}
+.auth-tab:hover{color:var(--ink)}
+.auth-tab.on{color:#241650;background:linear-gradient(180deg,#fff0b8,#ffd66e 50%,#d9962c);box-shadow:0 6px 16px rgba(255,190,70,.3)}
+
+/* ---------- login: teksto ---------- */
+.switch{margin:14px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+.switch .link{font-size:13px}
+.rules{margin:8px 2px 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.fp-result{min-height:20px;margin-top:12px;font-size:14px;color:#01090e;text-align:center;line-height:1.5}
+
+/* ---------- modal: forgot password, notifications, at settings ---------- */
+.auth-modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(3,5,18,.72);backdrop-filter:blur(5px)}
+.auth-modal[hidden]{display:none!important}
+.auth-box{width:min(440px,100%);max-height:86vh;overflow:auto;padding:22px;border-radius:20px;background:linear-gradient(180deg,rgba(16,24,64,.97),rgba(6,9,26,.98));border:1px solid rgba(255,214,110,.45);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.auth-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.auth-head h2{font-family:Georgia,serif;font-style:italic;font-size:22px;color:var(--gold)}
+.x{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:#fff;font-size:15px;cursor:pointer}
+.auth-box .field{margin:8px 0}
+.auth-box .btn-primary{margin-top:6px}
+.auth-box .muted{margin:0 0 8px}
+
+/* ---------- dashboard: mga hilera sa notification at settings ---------- */
+.ax-list{display:flex;flex-direction:column;gap:8px}
+.ax-row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:rgba(8,12,38,.72);border:1px solid rgba(90,220,255,.22)}
+.ax-row.unread{border-color:rgba(255,214,110,.6);box-shadow:0 0 14px rgba(255,214,110,.15)}
+.ax-main{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.ax-main b{font-size:14px;line-height:1.4}
+.ax-main small{font-size:12px;color:var(--muted);line-height:1.4}
+.ax-body .info-row{margin-top:12px}
+.dots .dot-btn{cursor:pointer}

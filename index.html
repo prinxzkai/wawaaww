@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEGACY OF LEGEND · Log in</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body data-page="login">
+  <div class="sparks" id="sparks" aria-hidden="true"></div>
+
+  <main class="login-wrap">
+    <section class="card" id="login-card">
+      <h1 class="logo">LEGACY OF LEGEND</h1>
+      <p class="subtitle">Dream big, fight together.</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab on" data-tab="signin" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" class="auth-tab" data-tab="signup" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <!-- ===== SIGN IN ===== -->
+      <form id="login-form" novalidate>
+        <div class="message" id="message" role="alert" hidden></div>
+
+        <label class="field">
+          <svg class="fld-ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4-6 8-6s6.8 2 8 6"/></svg>
+          <input id="username" type="text" placeholder="Username" autocomplete="username" aria-label="Username">
+        </label>
+
+        <label class="field">
+          <svg class="fld-ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <input id="password" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
+          <button type="button" class="eye" id="toggle-pass" aria-label="Show password" aria-pressed="false">
+            <svg class="fld-ic" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </label>
+        <p class="caps" id="caps" hidden>⚠ Caps Lock is on</p>
+
+        <div class="row-right">
+          <button type="button" class="link" id="forgot">Forgot password?</button>
+        </div>
+
+        <button type="submit" class="btn-primary" id="sign-in">Sign In</button>
+        <p class="switch">No account yet? <button type="button" class="link" id="register-btn" data-tab="signup">Register!</button></p>
+      </form>
+
+      <!-- ===== CREATE ACCOUNT ===== -->
+      <form id="signup-form" novalidate hidden>
+        <div class="message" id="su-message" role="alert" hidden></div>
+
+        <label class="field">
+          <svg class="fld-ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4-6 8-6s6.8 2 8 6"/></svg>
+          <input id="su-user" type="text" placeholder="Choose a username" autocomplete="username" maxlength="16" aria-label="Username">
+        </label>
+
+        <label class="field">
+          <svg class="fld-ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <input id="su-pass" type="password" placeholder="Create a password" autocomplete="new-password" aria-label="Password">
+          <button type="button" class="eye" data-eye="su-pass" aria-label="Show password">
+            <svg class="fld-ic" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </label>
+
+        <label class="field">
+          <svg class="fld-ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <input id="su-pass2" type="password" placeholder="Confirm password" autocomplete="new-password" aria-label="Confirm password">
+          <button type="button" class="eye" data-eye="su-pass2" aria-label="Show password">
+            <svg class="fld-ic" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </label>
+
+        <label class="field">
+          <svg class="fld-ic" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+          <input id="su-hint" type="text" placeholder="Password hint (optional)" maxlength="40" aria-label="Password hint">
+        </label>
+
+        <p class="rules">Username: 3 to 16 letters, numbers, or _. Password: at least 6 characters.</p>
+
+        <button type="submit" class="btn-primary" id="su-submit">Create Account</button>
+        <p class="switch">Already have an account? <button type="button" class="link" data-tab="signin">Sign In</button></p>
+      </form>
+
+      <p class="fine">Fan-made recreation. Not affiliated with Moonton.</p>
+    </section>
+  </main>
+
+  <!-- ===== FORGOT PASSWORD ===== -->
+  <div class="auth-modal" id="forgot-modal" hidden>
+    <div class="auth-box" role="dialog" aria-modal="true" aria-labelledby="fp-title">
+      <div class="auth-head">
+        <h2 id="fp-title">Forgot password</h2>
+        <button type="button" class="x" data-close aria-label="Close">✕</button>
+      </div>
+      <p class="muted">Ilagay ang username mo para makita ang hint na inilagay mo noong ginawa ang account.</p>
+      <label class="field">
+        <svg class="fld-ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4-6 8-6s6.8 2 8 6"/></svg>
+        <input id="fp-user" type="text" placeholder="Username" aria-label="Username">
+      </label>
+      <button type="button" class="btn-primary" id="fp-check">Show hint</button>
+      <p class="fp-result" id="fp-result" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
